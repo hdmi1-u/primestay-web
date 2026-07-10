@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeStay — Experience Albania. Stay Exceptional.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast" id="toast"></div>
+
+<!-- ============ TOP UTILITY BAR ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <span data-i18n="topmsg">Boutique villas &amp; residences across Albania — managed end to end</span>
+    <div class="topbar-links">
+      <span style="opacity:.6">Language</span>
+      <button class="switcher active" data-lang="en">EN</button>
+      <button class="switcher" data-lang="sq">SQ</button>
+      <button class="switcher" data-lang="it">IT</button>
+      <span style="opacity:.4">|</span>
+      <button class="switcher active" data-curr="EUR">EUR</button>
+      <button class="switcher" data-curr="ALL">ALL</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN NAV ============ -->
+<header class="mainnav">
+  <div class="wrap">
+    <a href="#" class="logo" data-page="home">
+      <img src="data:image/webp;base64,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" alt="PrimeStay" style="height:54px;width:auto;display:block;">
+    </a>
+    <nav class="links">
+      <a href="#" data-page="home" class="active">Home</a>
+      <a href="#" data-page="rentals">Rentals</a>
+      <a href="#" data-page="destinations">Destinations</a>
+      <a href="#" data-page="management">Property Management</a>
+      <a href="#" data-page="pricing">Pricing</a>
+      <a href="#" data-page="map">Map</a>
+      <a href="#" data-page="about">About</a>
+      <a href="#" data-page="contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+      <button class="icon-btn" id="favBtn" title="Favorites" aria-label="Favorites">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4 6 4c2.2 0 3.8 1.3 6 4.3C14.2 5.3 15.8 4 18 4c4 0 5.6 4 4 7.7C19.5 16.1 12 21 12 21Z"/></svg>
+        <span class="fav-count" id="favCount">0</span>
+      </button>
+      <a href="#" class="btn btn-ghost btn-sm" data-page="management">List Your Property</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ HOME PAGE ============================================================ -->
+<section class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Albania, Curated</p>
+      <h1>Discover Albania's Finest Vacation Rentals</h1>
+      <p class="sub">Luxury villas, beachfront apartments, mountain retreats, and unforgettable experiences — professionally managed by PrimeStay.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn btn-gold" data-page="rentals">Explore Rentals</a>
+        <a href="#" class="btn btn-outline" style="color:var(--navy); border-color:var(--navy);" data-page="management">List Your Property</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>180+</b><span>Managed Properties</span></div>
+        <div><b>12</b><span>Albanian Destinations</span></div>
+        <div><b>4.9</b><span>Average Guest Rating</span></div>
+        <div><b>7</b><span>Years in Hospitality</span></div>
+      </div>
+    </div>
+    <div class="hero-skyline" id="heroSkyline"></div>
+  </div>
+
+  <div class="searchbar">
+    <div class="searchbar-inner">
+      <div class="sb-field">
+        <label>Destination</label>
+        <select id="hs-dest"><option value="">Anywhere in Albania</option></select>
+      </div>
+      <div class="sb-field">
+        <label>Check-in</label>
+        <input type="date" id="hs-in">
+      </div>
+      <div class="sb-field">
+        <label>Check-out</label>
+        <input type="date" id="hs-out">
+      </div>
+      <div class="sb-field">
+        <label>Guests</label>
+        <select id="hs-guests"><option>1 Guest</option><option>2 Guests</option><option selected>2–4 Guests</option><option>5–8 Guests</option><option>8+ Guests</option></select>
+      </div>
+      <button class="sb-go" id="hs-go" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1626" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Handpicked</p>
+        <h2>Featured Properties</h2>
+        <p>Our top-performing listings this season, from Riviera villas to mountain lodges in Theth.</p>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+      <div style="text-align:center; margin-top:44px;"><a href="#" class="btn btn-navy" data-page="rentals">View All Rentals</a></div>
+    </div>
+  </div>
+
+  <div class="section alt-bg">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow" style="justify-content:center;">The PrimeStay Standard</p>
+        <h2>Why Travelers Book With Us</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <h4>Local Expertise</h4>
+          <p>Our team lives across the Riviera, Tirana and the Alps — every recommendation is first-hand.</p>
+        </div>
+        <div class="why-item">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z"/></svg>
+          <h4>Verified Quality</h4>
+          <p>Every property is inspected in person before it joins the PrimeStay collection.</p>
+        </div>
+        <div class="why-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <h4>24/7 Concierge</h4>
+          <p>Prime Assistant and our local hosts are on call around the clock for every stay.</p>
+        </div>
+        <div class="why-item">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 10h18M8 3v6"/></svg>
+          <h4>Transparent Pricing</h4>
+          <p>No hidden fees — the price you see at search is the price you pay at checkout.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Where to Go</p>
+        <h2>Explore Albania</h2>
+      </div>
+      <div class="dest-scroll" id="destStrip"></div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="mgmt-banner">
+        <div>
+          <p class="eyebrow" style="color:var(--gold);">For Property Owners</p>
+          <h2>Turn Your Albanian Property Into a Five-Star Income</h2>
+          <p>Photography, pricing, cleaning, guest care and marketing — fully managed, monthly reporting included.</p>
+        </div>
+        <a href="#" class="btn btn-gold" data-page="management">Get a Free Proposal</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt-bg">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow" style="justify-content:center;">Guest Stories</p>
+        <h2>What Our Guests Say</h2>
+      </div>
+      <div class="testi-wrap" id="testiWrap"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="newsletter">
+        <p class="eyebrow" style="justify-content:center;">Stay Informed</p>
+        <h2 style="margin-top:10px; font-size:28px;">Albania Travel Notes, Monthly</h2>
+        <form onsubmit="return subscribeNews(event)">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ RENTALS PAGE ============================================================ -->
+<section class="page" id="page-rentals">
+  <div class="section" style="padding-top:56px;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">180+ Properties</p>
+        <h2>Rentals Across Albania</h2>
+        <p>Filter by destination, dates, guests and amenities to find your PrimeStay.</p>
+      </div>
+
+      <div class="filters">
+        <div class="f-field">
+          <label>Destination</label>
+          <select id="f-dest"><option value="">All destinations</option></select>
+        </div>
+        <div class="f-field"><label>Check-in</label><input type="date"></div>
+        <div class="f-field"><label>Check-out</label><input type="date"></div>
+        <div class="f-field">
+          <label>Guests</label>
+          <select id="f-guests"><option value="0">Any</option><option value="2">2+</option><option value="4">4+</option><option value="6">6+</option><option value="8">8+</option></select>
+        </div>
+        <div class="f-field">
+          <label>Bedrooms</label>
+          <select id="f-beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
+        </div>
+        <div class="f-field">
+          <label>Max Price / night</label>
+          <select id="f-price"><option value="9999">Any</option><option value="150">Under €150</option><option value="300">Under €300</option><option value="500">Under €500</option><option value="900">Under €900</option></select>
+        </div>
+      </div>
+      <div class="amenity-row" id="amenityRow"></div>
+
+      <div class="results-bar">
+        <span id="resultsCount">Showing all properties</span>
+        <span>Sort: Recommended</span>
+      </div>
+      <div class="grid" id="rentalsGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <h4>No stays match those filters</h4>
+        <p>Try widening your price range or clearing an amenity.</p>
+        <button class="btn btn-navy btn-sm" style="margin-top:16px;" onclick="resetFilters()">Reset Filters</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ DESTINATIONS PAGE ============================================================ -->
+<section class="page" id="page-destinations">
+  <div class="section" style="padding-top:56px;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">12 Regions</p>
+        <h2>Destination Guides</h2>
+        <p>From the Riviera's turquoise coves to the peaks of the Accursed Mountains — where to go, when, and what to do.</p>
+      </div>
+      <div class="dest-list" id="destList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PROPERTY MANAGEMENT PAGE ============================================================ -->
+<section class="page" id="page-management">
+  <div class="section" style="padding-top:56px;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">For Owners</p>
+        <h2>Let PrimeStay Manage Your Property</h2>
+        <p>We handle everything between booking and check-out, so your Albanian property earns more with less effort from you.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-item"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/></svg><h4>Professional Photography</h4><p>On-site shoots that show your property at its best.</p></div>
+        <div class="svc-item"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 15l4-6 4 3 4-8 4 5"/></svg><h4>Dynamic Pricing</h4><p>Rates adjust daily to demand, season and events.</p></div>
+        <div class="svc-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h4>Guest Communication</h4><p>Fast, friendly replies across every booking platform.</p></div>
+        <div class="svc-item"><svg viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z"/></svg><h4>24/7 Guest Assistance</h4><p>Round-the-clock support for anything a guest needs.</p></div>
+        <div class="svc-item"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l3-3 3 3 5-6"/></svg><h4>Listing Optimization</h4><p>Titles, copy and SEO tuned for every booking platform.</p></div>
+        <div class="svc-item"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM4 12h10v8H4zM17 12h3v8h-3z"/></svg><h4>Cleaning Coordination</h4><p>Vetted local teams turn every stay in time, every time.</p></div>
+        <div class="svc-item"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0-1.4l-1.6-1.6a1 1 0 0 0-1.4 0L3 12v4h4z"/></svg><h4>Maintenance Support</h4><p>A trusted network of technicians on call across Albania.</p></div>
+        <div class="svc-item"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-6-9.2"/><path d="M22 4 12 14l-3-3"/></svg><h4>Multi-Platform Marketing</h4><p>Your listing, promoted everywhere travelers search.</p></div>
+      </div>
+
+      <div class="section" style="padding-bottom:0;">
+        <div class="dest-row" style="display:grid; grid-template-columns:1fr 1fr; gap:40px; background:none; border:none;">
+          <div class="chart-card">
+            <p class="eyebrow">Since Joining PrimeStay</p>
+            <h3 style="margin-top:10px; font-size:20px;">Average Owner Occupancy</h3>
+            <div class="bars">
+              <div class="bar-col"><div class="bar" style="height:38%;"></div><span>Before</span></div>
+              <div class="bar-col"><div class="bar gold" style="height:78%;"></div><span>After</span></div>
+              <div class="bar-col"><div class="bar" style="height:44%;"></div><span>Before</span></div>
+              <div class="bar-col"><div class="bar gold" style="height:86%;"></div><span>After</span></div>
+              <div class="bar-col"><div class="bar" style="height:31%;"></div><span>Before</span></div>
+              <div class="bar-col"><div class="bar gold" style="height:81%;"></div><span>After</span></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <p class="eyebrow">Since Joining PrimeStay</p>
+            <h3 style="margin-top:10px; font-size:20px;">Average Annual Revenue</h3>
+            <div class="bars">
+              <div class="bar-col"><div class="bar" style="height:30%;"></div><span>Y1</span></div>
+              <div class="bar-col"><div class="bar" style="height:48%;"></div><span>Y2</span></div>
+              <div class="bar-col"><div class="bar gold" style="height:72%;"></div><span>Y3</span></div>
+              <div class="bar-col"><div class="bar gold" style="height:90%;"></div><span>Y4</span></div>
+              <div class="bar-col"><div class="bar gold" style="height:100%;"></div><span>Y5</span></div>
+              <div class="bar-col"><div class="bar gold" style="height:96%;"></div><span>Y6</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:60px;">
+        <p class="eyebrow">How It Works</p>
+        <h2>Onboarding, Simplified</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div><h4>Property Assessment</h4><p>We visit your property, review the local market and outline realistic revenue potential.</p></div></div>
+        <div class="step"><div class="step-num">02</div><div><h4>Listing Creation</h4><p>Photography, copywriting and calendar sync across every major booking platform.</p></div></div>
+        <div class="step"><div class="step-num">03</div><div><h4>Go Live</h4><p>Your property opens for bookings with dynamic pricing switched on from day one.</p></div></div>
+        <div class="step"><div class="step-num">04</div><div><h4>Ongoing Management</h4><p>Guest care, cleaning and maintenance handled — you receive a monthly report and payout.</p></div></div>
+      </div>
+
+      <div style="text-align:center; margin-top:50px;">
+        <a href="#" class="btn btn-gold" data-page="contact">Request a Free Proposal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PRICING PAGE ============================================================ -->
+<section class="page" id="page-pricing">
+  <div class="section" style="padding-top:56px;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">For Guests</p>
+        <h2>Simple, Transparent Pricing</h2>
+        <p>What you see at search is what you pay — broken down clearly before you book.</p>
+      </div>
+      <div class="calc-card">
+        <p class="eyebrow" style="margin-bottom:16px;">Example — Stone Villa, Himarë · 5 nights</p>
+        <div class="calc-row"><span>€210 × 5 nights</span><span>€1,050</span></div>
+        <div class="calc-row"><span>Cleaning fee</span><span>€60</span></div>
+        <div class="calc-row"><span>Service fee</span><span>€84</span></div>
+        <div class="calc-row"><span>Taxes</span><span>€42</span></div>
+        <div class="calc-row"><span>Weekly discount</span><span>—</span></div>
+        <div class="calc-row total"><span>Total</span><span>€1,236</span></div>
+      </div>
+      <p style="font-size:13px; color:var(--navy-2); margin-top:14px;">Weekly stays save 8%, monthly stays save 22% — discounts apply automatically at checkout.</p>
+    </div>
+  </div>
+
+  <div class="section alt-bg">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow" style="justify-content:center;">For Property Owners</p>
+        <h2>Choose Your Management Plan</h2>
+      </div>
+      <div class="price-tiers">
+        <div class="tier">
+          <h4>Starter</h4>
+          <div class="pct">10<span>% of booking revenue</span></div>
+          <p style="font-size:13px; color:var(--navy-2);">For owners who want the essentials handled.</p>
+          <ul>
+            <li>Listing creation</li>
+            <li>Calendar management</li>
+            <li>Guest messaging</li>
+            <li>Monthly payout summary</li>
+          </ul>
+          <a href="#" class="btn btn-ghost btn-block" data-page="contact">Get Started</a>
+        </div>
+        <div class="tier popular">
+          <h4>Professional</h4>
+          <div class="pct">16<span>% of booking revenue</span></div>
+          <p style="font-size:13px; color:var(--navy-2);">Our most-chosen plan for full-time rentals.</p>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>Dynamic pricing engine</li>
+            <li>Professional photography</li>
+            <li>Cleaning coordination</li>
+            <li>Priority guest support</li>
+          </ul>
+          <a href="#" class="btn btn-gold btn-block" data-page="contact">Get Started</a>
+        </div>
+        <div class="tier">
+          <h4>Luxury</h4>
+          <div class="pct">22<span>% of booking revenue</span></div>
+          <p style="font-size:13px; color:var(--navy-2);">Full-service, white-glove management.</p>
+          <ul>
+            <li>Everything in Professional</li>
+            <li>Dedicated concierge team</li>
+            <li>Quarterly property inspections</li>
+            <li>Premium multi-platform marketing</li>
+          </ul>
+          <a href="#" class="btn btn-ghost btn-block" data-page="contact">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ MAP PAGE ============================================================ -->
+<section class="page" id="page-map">
+  <div class="section" style="padding-top:56px;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Interactive</p>
+        <h2>Explore the Map</h2>
+        <p>Click a marker to see PrimeStay rentals in that region.</p>
+      </div>
+      <div class="map-wrap">
+        <div class="map-svg-holder" id="mapHolder"></div>
+        <div class="map-panel" id="mapPanel">
+          <h4>Select a region</h4>
+          <p style="font-size:13px; color:var(--navy-2);">Choose a marker on the map to view available PrimeStay rentals there.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ABOUT PAGE ============================================================ -->
+<section class="page" id="page-about">
+  <div class="section" style="padding-top:56px;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our Story</p>
+        <h2>Built by Hospitality People Who Love This Country</h2>
+        <p>PrimeStay was founded in Tirana in 2019 by a small team of hospitality professionals who kept meeting the same problem: Albania's coastline, mountains and historic towns were extraordinary, but the rental experience around them rarely matched. We set out to fix that — one villa, one host, one guest at a time.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:64px;">
+        <div>
+          <h4 style="font-size:15px; margin-bottom:8px;">Mission</h4>
+          <p style="font-size:14px; color:var(--navy-2); line-height:1.65;">Help travelers discover the finest vacation rentals across Albania, while giving homeowners a management partner that grows occupancy, revenue and guest satisfaction together.</p>
+        </div>
+        <div>
+          <h4 style="font-size:15px; margin-bottom:8px;">Vision</h4>
+          <p style="font-size:14px; color:var(--navy-2); line-height:1.65;">To be Albania's most trusted luxury rental management company — the bridge between visitors from around the world and unforgettable Albanian stays.</p>
+        </div>
+      </div>
+
+      <div class="section-head"><p class="eyebrow">What We Stand For</p><h2 style="font-size:26px;">Core Values</h2></div>
+      <div class="values-grid">
+        <div class="value-item"><div class="num">01</div><h4>Excellence</h4></div>
+        <div class="value-item"><div class="num">02</div><h4>Hospitality</h4></div>
+        <div class="value-item"><div class="num">03</div><h4>Trust</h4></div>
+        <div class="value-item"><div class="num">04</div><h4>Transparency</h4></div>
+        <div class="value-item"><div class="num">05</div><h4>Luxury</h4></div>
+        <div class="value-item"><div class="num">06</div><h4>Local Expertise</h4></div>
+        <div class="value-item"><div class="num">07</div><h4>Innovation</h4></div>
+        <div class="value-item"><div class="num">08</div><h4>Care</h4></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt-bg">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Since 2019</p><h2 style="font-size:26px;">Our Timeline</h2></div>
+      <div class="timeline">
+        <div class="tl-item"><b>2019</b><p>PrimeStay founded in Tirana with 6 managed properties on the Riviera.</p></div>
+        <div class="tl-item"><b>2021</b><p>Expanded into Berat, Gjirokastër and the Albanian Alps; portfolio reaches 60 properties.</p></div>
+        <div class="tl-item"><b>2023</b><p>Launched dynamic pricing and 24/7 concierge support; average owner revenue up 2.4×.</p></div>
+        <div class="tl-item"><b>2026</b><p>180+ properties across 12 destinations, with Prime Assistant guiding every guest.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Meet the Team</p><h2 style="font-size:26px;">The People Behind PrimeStay</h2></div>
+      <div class="team-grid" id="teamGrid"></div>
+    </div>
+  </div>
+
+  <div class="section alt-bg">
+    <div class="wrap">
+      <div class="section-head center"><p class="eyebrow" style="justify-content:center;">Guest Stories</p><h2 style="font-size:26px;">Testimonials</h2></div>
+      <div class="testi-wrap" id="testiWrap2"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head center"><p class="eyebrow" style="justify-content:center;">Trusted By</p><h2 style="font-size:22px;">Our Partners</h2></div>
+      <div class="partners">
+        <span>Riviera Hospitality Group</span><span>Tirana Estates</span><span>Albania Tourism Board</span><span>Coastal Concierge</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTACT PAGE ============================================================ -->
+<section class="page" id="page-contact">
+  <div class="section" style="padding-top:56px;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Get In Touch</p>
+        <h2>We're Here to Help</h2>
+        <p>Questions about a stay, a property you own, or Albania in general — reach out any time.</p>
+      </div>
+      <div class="contact-grid">
+        <form onsubmit="return submitContact(event)">
+          <div class="form-field"><label>Full name</label><input required></div>
+          <div class="form-field"><label>Email</label><input type="email" required></div>
+          <div class="form-field"><label>Subject</label><input placeholder="Booking question, property management, other..."></div>
+          <div class="form-field"><label>Message</label><textarea rows="5" required></textarea></div>
+          <button class="btn btn-gold btn-block" type="submit">Send Message</button>
+        </form>
+        <div>
+          <div class="contact-info-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.5 2.1L8 10.1a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c1 .4 2 .6 3 .7a2 2 0 0 1 1.6 2Z"/></svg>
+            <div><h5>Phone</h5><span>+355 69 123 4567</span></div>
+          </div>
+          <div class="contact-info-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+            <div><h5>Email</h5><span>hello@primestay.al</span></div>
+          </div>
+          <div class="contact-info-item">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z"/></svg>
+            <div><h5>Office</h5><span>Rruga Ismail Qemali, Tirana, Albania</span></div>
+          </div>
+          <div class="contact-info-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <div><h5>Business Hours</h5><span>Mon–Sat, 09:00–19:00 (CET) · Concierge 24/7</span></div>
+          </div>
+          <button class="btn btn-navy btn-sm" style="margin-top:20px;" onclick="showToast('Opening WhatsApp chat…')">Chat on WhatsApp</button>
+          <div class="social-row">
+            <span class="icon-btn">IG</span><span class="icon-btn">FB</span><span class="icon-btn">IN</span>
+          </div>
+          <div class="map-embed" id="contactMapMini"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER ============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">PrimeStay</div>
+        <p>Experience Albania. Stay Exceptional. Premium vacation rentals and full-service property management across Albania.</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#" data-page="rentals">Rentals</a></li>
+          <li><a href="#" data-page="destinations">Destinations</a></li>
+          <li><a href="#" data-page="management">Property Management</a></li>
+          <li><a href="#" data-page="pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Popular Destinations</h5>
+        <ul>
+          <li><a href="#" data-page="destinations">Ksamil</a></li>
+          <li><a href="#" data-page="destinations">Sarandë</a></li>
+          <li><a href="#" data-page="destinations">Dhërmi</a></li>
+          <li><a href="#" data-page="destinations">Theth</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Owner Resources</h5>
+        <ul>
+          <li><a href="#" data-page="management">How It Works</a></li>
+          <li><a href="#" data-page="pricing">Management Plans</a></li>
+          <li><a href="#" data-page="contact">Request a Proposal</a></li>
+          <li><a href="#" data-page="contact">Owner Login</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 PrimeStay Albania. All rights reserved. · Terms &amp; Conditions · Privacy Policy · Cookies</span>
+      <div class="foot-social"><a href="#">IG</a><a href="#">FB</a><a href="#">IN</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================ CHATBOT ============================================================ -->
+<button class="chat-fab" id="chatFab" aria-label="Open Prime Assistant">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-head"><b>Prime Assistant</b><span>Your Albania travel concierge · online now</span></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-quick" id="chatQuick">
+    <button onclick="chatQuick('Find a villa')">Find a villa</button>
+    <button onclick="chatQuick('Pricing')">Pricing</button>
+    <button onclick="chatQuick('Property management')">Property management</button>
+    <button onclick="chatQuick('Talk to a human')">Talk to a human</button>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Ask about villas, prices, travel…" onkeydown="if(event.key==='Enter')chatSend()">
+    <button onclick="chatSend()">Send</button>
+  </div>
+</div>
+
+<!-- ============================================================ PROPERTY MODAL ============================================================ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
